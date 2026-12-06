@@ -29,7 +29,7 @@ Start the app, PostgreSQL, and Redis containers:
 docker compose up --build
 ```
 
-Open the app at <http://localhost:8000>. Vite runs on port `5173` for frontend hot reload. The database and Redis are also exposed on ports `5435` and `6380` for host tools. Stop the containers with `Ctrl+C`; use `docker compose down` to stop and remove them while keeping their data volumes.
+Open the app at <http://localhost:8000>. Vite runs on port `5173` for frontend hot reload. RedisInsight is available at <http://localhost:5540> and is connected to the Redis cache database. PostgreSQL and Redis are also exposed on ports `5435` and `6380` for host tools. Stop the containers with `Ctrl+C`; use `docker compose down` to stop and remove them while keeping their data volumes.
 
 ## Code of Conduct
 

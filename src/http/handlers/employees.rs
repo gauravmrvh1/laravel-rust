@@ -2,7 +2,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::validation::{Rule, Rules, ValidatesRequest};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::models::Employee;
 
@@ -49,7 +49,7 @@ impl ValidatesRequest for UpdateEmployee {
     }
 }
 
-#[derive(Serialize)]
+#[derive(Deserialize, Serialize)]
 pub struct EmployeeView {
     pub id: String,
     pub name: String,
@@ -77,13 +77,20 @@ impl TryFrom<Employee> for EmployeeView {
 }
 
 pub async fn index() -> laravel::Result<Page> {
-    let employees = Employee::query()
-        .order_by(Employee::name.asc())
-        .get()
-        .await?
-        .into_iter()
-        .map(EmployeeView::try_from)
-        .collect::<laravel::Result<Vec<_>>>()?;
+    let employees: Vec<EmployeeView> = laravel::cache::remember(
+        "employees:list:v1",
+        5.minutes(),
+        async || {
+            Employee::query()
+                .order_by(Employee::name.asc())
+                .get()
+                .await?
+                .into_iter()
+                .map(EmployeeView::try_from)
+                .collect::<laravel::Result<Vec<_>>>()
+        },
+    )
+    .await?;
 
     Ok(inertia::render("Employees/Index", props! { employees }))
 }
@@ -94,6 +101,7 @@ pub async fn create() -> Page {
 
 pub async fn store(Valid(input): Valid<NewEmployee>) -> laravel::Result<Redirect> {
     let employee = create!(Employee { ..input }).await?;
+    laravel::cache::forget("employees:list:v1").await?;
     let id = encrypt_employee_id(employee.id)?;
 
     Ok(Redirect::to(format!("/employees/{id}")))
@@ -117,6 +125,7 @@ pub async fn update(
 ) -> laravel::Result<Redirect> {
     let mut employee = find_employee(&id).await?;
     update!(employee { ..input }).await?;
+    laravel::cache::forget("employees:list:v1").await?;
     let id = encrypt_employee_id(employee.id)?;
 
     Ok(Redirect::to(format!("/employees/{id}")))
@@ -125,6 +134,7 @@ pub async fn update(
 pub async fn destroy(Params(id): Params<String>) -> laravel::Result<Redirect> {
     let employee = find_employee(&id).await?;
     employee.delete().await?;
+    laravel::cache::forget("employees:list:v1").await?;
 
     Ok(redirect!(index))
 }

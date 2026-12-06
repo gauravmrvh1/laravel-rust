@@ -16,6 +16,7 @@ services:
       APP_URL: http://localhost:8000
       SERVER_HOST: 0.0.0.0
       SERVER_PORT: 8000
+      CACHE_STORE: redis
       DATABASE_URL: postgres://postgres:secret@postgres:5432/laravel_rust_crud
       REDIS_URL: redis://redis:6379
     ports:
@@ -60,8 +61,26 @@ services:
       timeout: 3s
       retries: 10
 
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: laravel-rust-redisinsight
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      RI_REDIS_HOST: redis
+      RI_REDIS_PORT: 6379
+      RI_REDIS_ALIAS: Laravel Rust cache
+      RI_REDIS_DB: 1
+    ports:
+      - "127.0.0.1:5540:5540"
+    volumes:
+      - redisinsight_data:/data
+
 volumes:
   cargo_cache:
   node_modules:
   postgres_data:
   redis_data:
+  redisinsight_data:
