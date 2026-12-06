@@ -1,0 +1,236 @@
+****************************************AWS LOGIN ********************************************************
+aws configure sso
+aws sso logout
+aws configure list-profiles
+cat ~/.aws/config
+aws sts get-caller-identity --profile microservice-dev
+aws sts get-caller-identity --profile Microservices-975690675260
+
+aws sso login --profile microservice-dev
+
+aws ecr get-login-password --region eu-west-1 --profile microservice-dev | docker login --username AWS --password-stdin 975690675260.dkr.ecr.eu-west-1.amazonaws.com
+**********************************************************************************************************
+
+*** Ignore file from local git & not need to add in gitignore*******************************************
+echo "AGENTS.md" >> .git/info/exclude
+********************************************************************************************************
+
+git branch -r
+git branch -r | grep pmoservice
+
+git fetch pmoservice
+git switch -c feature/sqh-pmo-initial-setup --track pmoservice/feature/sqh-pmo-initial-setup
+
+git switch feature/sqh-pmo-initial-setup
+
+git remote -v
+git remote set-url origin https://dev.azure.com/pdrteam/Microservices%20PHP/_git/SQH.Services.PrivateMedicalOption
+**********************************************************************************************************
+
+docker compose exec app php artisan test tests/Feature/Api/V1/NotificationReasonTest.php
+
+docker compose up -d --build app
+docker compose build --no-cache app
+docker compose exec app
+docker compose exec app php artisan co:ca
+docker compose exec app php artisan migrate:fresh && docker compose exec app php artisan db:seed
+
+docker compose exec app php artisan migrate:refresh && docker compose exec app php artisan db:seed
+docker compose exec app composer install
+docker compose exec app composer dump-autoload
+docker compose exec app php artisan tinker
+
+
+sudo chown $USER:$USER .env
+sudo chown -R $USER:$USER storage
+sudo chown -R $USER:$USER vendor
+rm -rf vendor composer.lock
+
+
+docker compose exec app ./vendor/bin/pint
+
+docker restart sqhservicesprivatemedicaloptions-app-1
+
+*** check docker service names
+docker compose config --services
+docker compose restart <service-name>
+
+docker compose restart
+docker restart pgadmin
+
+docker restart ce2220624bb2
+docker stop <container_name>
+
+docker exec -it proxy traefik version
+docker compose config --services
+docker logs --tail 100 proxy
+sudo truncate -s 0 $(docker inspect --format='{{.LogPath}}' $(docker compose ps -q traefik))
+docker compose up -d --force-recreate traefik
+docker network create traefik 
+
+docker compose ps
+docker compose down
+docker compose up -d --build
+docker compose exec app php artisan co:ca
+docker compose exec app php artisan config:clear
+docker compose exec app php artisan optimize:clear
+
+docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate:refresh
+docker compose exec app php artisan db:seed
+docker compose exec app php artisan db:seed --class=DevelopmentEnvironmentSeeder
+
+
+********* PostgreSQL to connect with pgAdmin network *****************************************************
+docker inspect pgadmin --format '{{json .NetworkSettings.Networks}}'
+
+docker network connect --alias postgres sqhservicessafeguardingreferral_internal sqhservicesprivatemedicaloptions-postgres-1
+
+docker exec pgadmin getent hosts postgres
+
+docker network connect sqhservicessafeguardingreferral_internal sqhpmoservice-postgres-1
+
+docker network connect --alias postgres sqhservicessafeguardingreferral_internal sqhservicesprivatemedicaloptions-postgres-1
+
+docker ps --filter publish=5432
+**********************************************************************************************************
+
+************************** DOCKER **************************************************************************
+docker stop pgadmin
+
+docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}"
+
+docker logs -f dccec552987b
+
+docker logs --tail 0 dccec552987b
+
+docker logs -f dccec552987b 2>&1
+
+docker logs --tail 100 dccec552987b
+
+docker logs dccec552987b
+
+sudo truncate -s 0 $(docker inspect --format='{{.LogPath}}' $(docker compose ps -q app))
+
+docker inspect -f '{{.LogPath}}' dccec552987b
+
+**Live Logs Checking Docker*
+sudo tail -f "$(docker inspect -f '{{.LogPath}}' $(docker compose ps -q app))"
+
+sudo apt update && sudo apt install jq -y
+
+sudo tail -f "$(docker inspect -f '{{.LogPath}}' "$(docker compose ps -q app)")" | jq -R 'fromjson? | .log? | fromjson?'
+
+
+*with time stamp*
+docker logs -f -t a6c06616aff6
+
+docker exec -it sqhservicessafeguardingreferral-app-1 bash
+
+docker inspect sqhservicessafeguardingreferral-postgres-1 \
+  --format '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}'
+
+
+docker run -d \
+  --name pgadmin \
+  --network sqhservicessafeguardingreferral_internal \
+  -p 5050:80 \
+  -e PGADMIN_DEFAULT_EMAIL=admin@example.com \
+  -e PGADMIN_DEFAULT_PASSWORD=admin123 \
+  dpage/pgadmin4
+
+docker rm pgadmin
+
+docker rm -f pgadmin
+
+**********************************************************************************************************
+grep '^AWS_' .env
+docker compose config | grep -i AWS
+
+aws configure list-profiles
+
+docker compose exec app sh -c 'env | grep "^AWS_" | sed "s/\(AWS_SECRET_ACCESS_KEY=\).*/\1***MASKED***/"'
+
+docker compose exec app cat /root/.aws/config
+
+docker compose exec app php artisan tinker
+config('filesystems.disks.s3');
+
+aws s3 ls s3://sqh-safeguarding-referral-dev --profile microservice-dev
+
+************************************************************************************************************
+**********************************************************************************************************
+
+php -v
+php -m | grep -i xdebug
+
+sudo apt update
+sudo apt install php-xdebug
+
+php -m | grep -i xdebug
+php -i | grep xdebug.mode
+sudo XDEBUG_MODE=coverage php -i | grep xdebug.mode
+
+
+ls -ld vendor
+ls -ld vendor/pestphp/pest
+
+sudo XDEBUG_MODE=coverage vendor/bin/pest --coverage --coverage-html=coverage
+
+sudo XDEBUG_MODE=coverage vendor/bin/pest --coverage
+
+docker compose exec app php artisan test tests/Feature/Api/V1/DocumentControllerTest.php
+
+
+sudo chown -R $USER:$USER ~/dc_project/SQH.Services.SafeguardingReferral
+
+mkdir -p vendor/pestphp/pest/.temp/code-coverage
+
+rm -rf vendor/pestphp/pest/.temp/code-coverage
+
+sudo chown -R $USER:$USER vendor
+
+sudo XDEBUG_MODE=coverage vendor/bin/pest --coverage --coverage-filter=app/Http/Controllers/V1/DocumentController.php
+
+**********************************************************************************************************
+
+
+git pull origin main --no-rebase
+
+
+
+
+************************************************** Other Commands*********************************************************
+
+
+
+http://safeguarding.sqh.localhost:8080/up
+
+http://traefik.sqh.localhost:8080/dashboard/
+
+http://api.sqh.localhost:8080/healthz/ready
+
+
+
+
+Story Points:
+
+1 - 30 min to 2 hours. 
+ 
+2 - half day to 1 day
+ 
+3 - 1 to2 day
+ 
+5 - 2 to 4 day
+ 
+8 - 4 to 7 day
+
+
+
+
+
+
+
+****************************************************************************************************************************
+C:\Xampp8.2\apache\conf\extra\httpd-vhosts.conf
+C:\Windows\System32\drivers\etc\hosts

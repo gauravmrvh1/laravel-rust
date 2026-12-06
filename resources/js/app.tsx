@@ -1,4 +1,5 @@
 import '../css/app.css';
+import 'sweetalert2/dist/sweetalert2.min.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
 void createInertiaApp({

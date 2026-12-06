@@ -21,6 +21,16 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
 
+## Run with Docker
+
+Start the app, PostgreSQL, and Redis containers:
+
+```sh
+docker compose up --build
+```
+
+Open the app at <http://localhost:8000>. Vite runs on port `5173` for frontend hot reload. The database and Redis are also exposed on ports `5435` and `6380` for host tools. Stop the containers with `Ctrl+C`; use `docker compose down` to stop and remove them while keeping their data volumes.
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
