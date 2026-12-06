@@ -2,7 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import Swal from 'sweetalert2';
 
 interface Employee {
-    id: number;
+    id: string;
     name: string;
     email: string;
     designation: string;
@@ -59,7 +59,7 @@ export default function Index({ employees }: Props) {
     );
 }
 
-function DeleteEmployeeButton({ id, name }: { id: number; name: string }) {
+function DeleteEmployeeButton({ id, name }: { id: string; name: string }) {
     const form = useForm('delete', `/employees/${id}`, {});
 
     return (

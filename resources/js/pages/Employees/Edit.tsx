@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/react';
 import EmployeeForm, { type EmployeeData } from './EmployeeForm';
 
 interface Employee extends EmployeeData {
-    id: number;
+    id: string;
 }
 
 interface Props {

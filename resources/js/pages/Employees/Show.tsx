@@ -2,7 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import Swal from 'sweetalert2';
 
 interface Employee {
-    id: number;
+    id: string;
     name: string;
     email: string;
     phone: string | null;
