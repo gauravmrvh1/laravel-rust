@@ -1,0 +1,27 @@
+services:
+
+  postgres:
+    image: postgres:18
+    container_name: laravel-rust-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: laravel_rust_crud
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  redis:
+    image: redis:8
+    container_name: laravel-rust-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
